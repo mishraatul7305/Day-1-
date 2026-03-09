@@ -1,0 +1,168 @@
+{
+  "name": "My workflow 9",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        -272
+      ],
+      "id": "3eacf7e6-636c-425f-90b8-7272225824d1",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "labelsUi": {
+          "labelsValues": [
+            {},
+            {}
+          ]
+        },
+        "chartOptions": {},
+        "datasetOptions": {}
+      },
+      "type": "n8n-nodes-base.quickChart",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -272
+      ],
+      "id": "6eca9f54-d65e-4a39-9aee-9727fc279064",
+      "name": "QuickChart"
+    },
+    {
+      "parameters": {
+        "batchSize": 4,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        560,
+        -272
+      ],
+      "id": "c85ad9bb-08f9-4854-a01d-1e16f652a3f6",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -176
+      ],
+      "id": "796bac7c-1462-40b5-82f6-e81beb88b24d"
+    },
+    {
+      "parameters": {
+        "instructions": "Atul_mishra_01",
+        "codeGeneratedForPrompt": "Atul_mishra_01",
+        "jsCode": "// The prompt doesn't provide enough information to generate a code.\n// It's unclear what needs to be done with the input data.\n// Therefore, this node will return the input data as is.\nreturn $input.all();\n"
+      },
+      "type": "n8n-nodes-base.aiTransform",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -368
+      ],
+      "id": "a063247d-a4ce-46fb-bbd5-8f58cb28d929",
+      "name": "AI Transform"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        -288
+      ],
+      "id": "73360a81-3bc3-4ed0-be82-6b37800f3f10",
+      "name": "When chat message received",
+      "webhookId": "c7f89469-dce3-436c-b17d-4763241efba4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "QuickChart",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QuickChart": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "AI Transform",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        []
+      ]
+    },
+    "AI Transform": {
+      "main": [
+        []
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e5195780-c2ad-4dd4-8f7c-0ce3e9a2a737",
+  "meta": {
+    "instanceId": "2d339825f732bd89c8c4f06f0fdb3902b8e764bcad0d9e0536f48bb89bccadba"
+  },
+  "id": "EnnuIUJkkje4lwkG",
+  "tags": []
+}
